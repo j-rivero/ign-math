@@ -760,6 +760,9 @@ namespace gz::math
 
     /// \brief The x, y, and z values
     private: T data[3];
+
+    /// \brief TEST ONLY: grows the class to break the ABI
+    private: T padding = T(0);
   };
 
   namespace detail {

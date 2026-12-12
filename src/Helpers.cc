@@ -149,30 +149,6 @@ namespace gz
     }
 
     /////////////////////////////////////////////
-    std::string durationToString(
-        const std::chrono::steady_clock::duration &_duration)
-    {
-      auto cleanDuration = breakDownDurations<days,
-                                              std::chrono::hours,
-                                              std::chrono::minutes,
-                                              std::chrono::seconds,
-                                              std::chrono::milliseconds>(
-                                                _duration);
-      std::ostringstream outputString;
-      outputString << std::setw(2) << std::setfill('0')
-                    << std::get<0>(cleanDuration).count() << " "
-                    << std::setw(2) << std::setfill('0')
-                    << std::get<1>(cleanDuration).count() << ":"
-                    << std::setw(2) << std::setfill('0')
-                    << std::get<2>(cleanDuration).count() << ":"
-                    << std::setfill('0') << std::setw(6)
-                    << std::fixed << std::setprecision(3)
-                    << std::get<3>(cleanDuration).count() +
-                       std::get<4>(cleanDuration).count()/1000.0;
-      return outputString.str();
-    }
-
-    /////////////////////////////////////////////
     bool splitTimeBasedOnTimeRegex(
         const std::string &_timeString,
         uint64_t & numberDays, uint64_t & numberHours,

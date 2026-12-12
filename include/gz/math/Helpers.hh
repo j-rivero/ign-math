@@ -622,12 +622,6 @@ namespace gz::math
   std::string GZ_MATH_VISIBLE timePointToString(
       const std::chrono::steady_clock::time_point &_point);
 
-  /// \brief Convert a std::chrono::steady_clock::duration to a string
-  /// \param[in] _duration The std::chrono::steady_clock::duration to convert.
-  /// \return A string formatted with the duration
-  std::string GZ_MATH_VISIBLE durationToString(
-      const std::chrono::steady_clock::duration &_duration);
-
   /// \brief Split a std::chrono::steady_clock::duration to a string
   /// \param[in] _timeString The string to convert in general format
   /// \param[out] numberDays number of days in the string
